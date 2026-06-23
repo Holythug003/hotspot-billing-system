@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Routers · Hotspot Billing System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrapper">
+    <header class="navbar-top" id="navbar"></header>
+    <main class="page-content">
+      <div class="page-header">
+        <div><h2>Routers &amp; System Status</h2><p>Monitor MikroTik routers, resource usage, and uptime.</p></div>
+        <button class="btn-app btn-primary-app" data-action="add"><i class="bi bi-plus-lg"></i> Add Router</button>
+      </div>
+
+      <div class="row g-3" id="routerGrid"></div>
+
+      <div class="card section-card mt-3">
+        <div class="section-card__head"><div><h5>Network Throughput</h5><p>Aggregate bandwidth across all routers (Mbps)</p></div></div>
+        <div style="height:260px"><canvas data-chart="area" data-config='{"labels":["00:00","04:00","08:00","12:00","16:00","20:00","Now"],"fill":true,"datasets":[{"label":"Download","data":[120,80,340,720,840,910,842],"color":"primary"},{"label":"Upload","data":[40,28,120,260,300,330,318],"color":"secondary"}]}'></canvas></div>
+      </div>
+    </main>
+    <footer class="footer-app" id="footer"></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script>
+    const routers=[
+      {name:'RB-Core-Gateway',model:'MikroTik CCR2004',ip:'192.168.88.1',st:['Online','badge-online'],uptime:'42d 6h',cpu:34,mem:48,grad:'bg-grad-primary'},
+      {name:'RB-Reception',model:'MikroTik hAP ac²',ip:'192.168.88.2',st:['Warning','badge-warning'],uptime:'18d 2h',cpu:87,mem:72,grad:'bg-grad-orange'},
+      {name:'RB-Floor2',model:'MikroTik RB4011',ip:'192.168.88.3',st:['Online','badge-online'],uptime:'30d 11h',cpu:41,mem:55,grad:'bg-grad-secondary'},
+      {name:'RB-Garden',model:'MikroTik hAP lite',ip:'192.168.88.4',st:['Online','badge-online'],uptime:'12d 19h',cpu:22,mem:38,grad:'bg-grad-purple'},
+      {name:'RB-Parking',model:'MikroTik hEX',ip:'192.168.88.5',st:['Offline','badge-offline'],uptime:'—',cpu:0,mem:0,grad:'bg-grad-pink'},
+      {name:'RB-Conference',model:'MikroTik RB5009',ip:'192.168.88.6',st:['Online','badge-online'],uptime:'7d 4h',cpu:29,mem:44,grad:'bg-grad-cyan'},
+    ];
+    function bar(v){const c=v>80?'var(--orange)':v>0?'var(--primary)':'var(--border-color)';return `<div class="progress-thin"><span style="width:${v}%;background:${c}"></span></div>`;}
+    document.getElementById('routerGrid').innerHTML=routers.map(r=>`
+      <div class="col-xl-4 col-md-6">
+        <div class="card section-card h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="d-flex align-items-center gap-3"><div class="stat-card__icon ${r.grad}"><i class="bi bi-hdd-rack-fill"></i></div><div><h5 class="mb-1">${r.name}</h5><small class="text-muted">${r.model}</small></div></div>
+            <span class="badge-status ${r.st[1]}"><span class="pulse"></span> ${r.st[0]}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2" style="font-size:.84rem"><span class="text-muted"><i class="bi bi-ethernet me-1"></i>IP Address</span><strong>${r.ip}</strong></div>
+          <div class="d-flex justify-content-between mb-3" style="font-size:.84rem"><span class="text-muted"><i class="bi bi-clock me-1"></i>Uptime</span><strong>${r.uptime}</strong></div>
+          <div class="mb-2"><div class="d-flex justify-content-between" style="font-size:.8rem"><span class="text-muted">CPU Usage</span><strong>${r.cpu}%</strong></div>${bar(r.cpu)}</div>
+          <div><div class="d-flex justify-content-between" style="font-size:.8rem"><span class="text-muted">Memory Usage</span><strong>${r.mem}%</strong></div>${bar(r.mem)}</div>
+        </div>
+      </div>`).join('');
+    HB.initPage({ active:'routers', title:'Routers', breadcrumb:['Home','Network','Routers'], base:'../' });
+  </script>
+</body>
+</html>

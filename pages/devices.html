@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devices · Hotspot Billing System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrapper">
+    <header class="navbar-top" id="navbar"></header>
+    <main class="page-content">
+      <div class="page-header">
+        <div><h2>Devices &amp; Access Points</h2><p>Monitor connected hardware, access points, and client devices.</p></div>
+        <button class="btn-app btn-primary-app" data-action="add"><i class="bi bi-plus-lg"></i> Add Device</button>
+      </div>
+
+      <div class="row g-3" id="apGrid"></div>
+
+      <div class="card table-card mt-3" data-table data-page-size="8" data-export-name="devices">
+        <div class="table-toolbar">
+          <div class="left"><h5>Connected Client Devices</h5></div>
+          <div class="table-search"><i class="bi bi-search"></i><input type="text" placeholder="Search device..." data-table-search></div>
+        </div>
+        <div class="table-responsive-x">
+          <table class="data-table">
+            <thead><tr><th data-sort>Device</th><th>MAC</th><th data-sort>Type</th><th data-sort>Access Point</th><th data-sort>Signal</th><th>Status</th></tr></thead>
+            <tbody id="devBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot"><span data-table-info></span><div class="pagination-mini" data-table-pager></div></div>
+      </div>
+    </main>
+    <footer class="footer-app" id="footer"></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script>
+    function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+    const aps=[
+      {name:'AP-Reception',grad:'bg-grad-primary',clients:38,st:['Online','badge-online'],load:62},
+      {name:'AP-Lobby',grad:'bg-grad-secondary',clients:26,st:['Online','badge-online'],load:45},
+      {name:'AP-Floor 2',grad:'bg-grad-purple',clients:20,st:['Warning','badge-warning'],load:88},
+      {name:'AP-Garden',grad:'bg-grad-orange',clients:12,st:['Online','badge-online'],load:30},
+      {name:'AP-Parking',grad:'bg-grad-pink',clients:0,st:['Offline','badge-offline'],load:0},
+      {name:'AP-Conference',grad:'bg-grad-cyan',clients:16,st:['Online','badge-online'],load:54},
+    ];
+    document.getElementById('apGrid').innerHTML=aps.map(a=>`
+      <div class="col-xl-4 col-md-6">
+        <div class="card section-card h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="d-flex align-items-center gap-3"><div class="stat-card__icon ${a.grad}"><i class="bi bi-wifi"></i></div><div><h5 class="mb-1">${a.name}</h5><span class="badge-status ${a.st[1]}"><span class="pulse"></span> ${a.st[0]}</span></div></div>
+          </div>
+          <div class="d-flex justify-content-between mb-2" style="font-size:.85rem"><span class="text-muted">Connected Clients</span><strong>${a.clients}</strong></div>
+          <div class="d-flex justify-content-between mb-1" style="font-size:.85rem"><span class="text-muted">Channel Load</span><strong>${a.load}%</strong></div>
+          <div class="progress-thin"><span style="width:${a.load}%;background:${a.load>80?'var(--orange)':'var(--primary)'}"></span></div>
+        </div>
+      </div>`).join('');
+
+    const types=['iPhone 14','Galaxy S23','Redmi Note','Laptop','iPad','Tecno Spark'];
+    const tcolors=['bg-grad-primary','bg-grad-secondary','bg-grad-purple','bg-grad-orange'];
+    function hex(){return Math.random().toString(16).slice(2,4).toUpperCase();}
+    let rows='';
+    for(let i=0;i<20;i++){
+      const sig=rand(35,98);
+      rows+=`<tr>
+        <td><div class="cell-user"><span class="avatar-sm ${tcolors[i%4]}"><i class="bi bi-phone"></i></span><div class="meta"><strong>${types[rand(0,5)]}</strong><br><small>10.5.${rand(0,9)}.${rand(2,254)}</small></div></div></td>
+        <td><code>${hex()}:${hex()}:${hex()}:${hex()}:${hex()}:${hex()}</code></td>
+        <td>${Math.random()>0.3?'Mobile':'Laptop'}</td>
+        <td><span class="badge-status badge-info">AP-Floor${rand(1,3)}</span></td>
+        <td><div style="width:90px"><div class="progress-thin"><span style="width:${sig}%;background:var(--primary)"></span></div></div></td>
+        <td><span class="badge-status badge-online"><span class="live-dot"></span> Connected</span></td>
+      </tr>`;
+    }
+    document.getElementById('devBody').innerHTML=rows;
+    HB.initPage({ active:'devices', title:'Devices', breadcrumb:['Home','Hotspot','Devices'], base:'../' });
+  </script>
+</body>
+</html>

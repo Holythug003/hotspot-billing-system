@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions · Hotspot Billing System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dark-mode.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrapper">
+    <header class="navbar-top" id="navbar"></header>
+    <main class="page-content">
+      <div class="page-header">
+        <div><h2>Transactions</h2><p>All payments processed across M-Pesa, vouchers, and cash.</p></div>
+        <div class="d-flex gap-2">
+          <button class="btn-app btn-soft" data-export-csv><i class="bi bi-filetype-csv"></i> Export CSV</button>
+          <button class="btn-app btn-soft" data-export-pdf><i class="bi bi-filetype-pdf"></i> Export PDF</button>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-3 col-6"><div class="stat-card"><div class="mini-stat"><div class="ic bg-grad-primary"><i class="bi bi-cash-coin"></i></div><div><div class="stat-card__value" style="font-size:1.4rem" data-counter="245600" data-prefix="KES ">KES 0</div><div class="stat-card__label" style="margin:0">Total Collected</div></div></div></div></div>
+        <div class="col-md-3 col-6"><div class="stat-card"><div class="mini-stat"><div class="ic bg-grad-secondary"><i class="bi bi-receipt"></i></div><div><div class="stat-card__value" style="font-size:1.4rem" data-counter="4821">0</div><div class="stat-card__label" style="margin:0">Transactions</div></div></div></div></div>
+        <div class="col-md-3 col-6"><div class="stat-card"><div class="mini-stat"><div class="ic bg-grad-orange"><i class="bi bi-hourglass-split"></i></div><div><div class="stat-card__value" style="font-size:1.4rem" data-counter="36">0</div><div class="stat-card__label" style="margin:0">Pending</div></div></div></div></div>
+        <div class="col-md-3 col-6"><div class="stat-card"><div class="mini-stat"><div class="ic bg-grad-pink"><i class="bi bi-x-circle"></i></div><div><div class="stat-card__value" style="font-size:1.4rem" data-counter="58">0</div><div class="stat-card__label" style="margin:0">Failed</div></div></div></div></div>
+      </div>
+
+      <div class="card table-card" data-table data-page-size="10" data-export-name="transactions">
+        <div class="table-toolbar">
+          <div class="left">
+            <h5>All Transactions</h5>
+            <button class="chip-filter active">All</button><button class="chip-filter">Success</button><button class="chip-filter">Pending</button><button class="chip-filter">Failed</button>
+          </div>
+          <div class="d-flex gap-2 align-items-center flex-wrap">
+            <div class="table-search"><i class="bi bi-search"></i><input type="text" placeholder="Search ID or phone..." data-table-search></div>
+            <button class="btn-app btn-soft" data-export-csv><i class="bi bi-download"></i> CSV</button>
+          </div>
+        </div>
+        <div class="table-responsive-x">
+          <table class="data-table">
+            <thead><tr><th data-sort>Transaction ID</th><th data-sort>Phone</th><th data-sort>Package</th><th data-sort>Amount</th><th data-sort>Method</th><th data-sort>Status</th><th data-sort>Date</th></tr></thead>
+            <tbody id="txBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot"><span data-table-info></span><div class="pagination-mini" data-table-pager></div></div>
+      </div>
+    </main>
+    <footer class="footer-app" id="footer"></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/sidebar.js"></script>
+  <script>
+    function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+    const pkgs=[['1 Hour',10],['3 Hours',20],['1 Day',50],['1 Week',300],['1 Month',1000]];
+    const methods=[['M-Pesa','badge-online','bi-phone'],['Voucher','badge-purple','bi-ticket-perforated'],['Cash','badge-info','bi-cash']];
+    const statuses=[['Success','badge-online'],['Pending','badge-warning'],['Failed','badge-offline']];
+    function tid(){return 'S'+Math.random().toString(36).slice(2,9).toUpperCase();}
+    let rows='';
+    for(let i=0;i<32;i++){
+      const p=pkgs[rand(0,4)];
+      const m=methods[rand(0,2)];
+      const s=statuses[Math.random()<0.8?0:rand(1,2)];
+      rows+=`<tr>
+        <td><strong>${tid()}</strong></td>
+        <td>07${rand(10,39)}••${rand(100,999)}</td>
+        <td><span class="badge-status badge-info">${p[0]}</span></td>
+        <td><strong>KES ${p[1].toLocaleString()}</strong></td>
+        <td><span class="badge-status ${m[1]}"><i class="bi ${m[2]}"></i> ${m[0]}</span></td>
+        <td><span class="badge-status ${s[1]}">${s[0]}</span></td>
+        <td>2026-06-${String(rand(1,23)).padStart(2,'0')} ${String(rand(0,23)).padStart(2,'0')}:${String(rand(0,59)).padStart(2,'0')}</td>
+      </tr>`;
+    }
+    document.getElementById('txBody').innerHTML=rows;
+    HB.initPage({ active:'transactions', title:'Transactions', breadcrumb:['Home','Payments','Transactions'], base:'../' });
+  </script>
+</body>
+</html>

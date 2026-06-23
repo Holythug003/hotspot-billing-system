@@ -1,0 +1,50 @@
+<!-- ============================================================
+     Reusable Sidebar Component
+     This static markup is rendered dynamically by assets/js/app.js
+     (buildSidebar) so the active link + badges stay in sync across
+     all pages from a single NAV_CONFIG source of truth.
+
+     For PHP/MySQL integration, include this file directly:
+       <aside class="sidebar"><?php include 'components/sidebar.html'; ?></aside>
+     and add the `active` class server-side to the current page link.
+     ============================================================ -->
+<div class="sidebar__brand">
+  <span class="brand-icon"><i class="bi bi-wifi"></i></span>
+  <span class="brand-text">Hotspot Billing<small>ISP Management Suite</small></span>
+</div>
+<nav class="sidebar__nav">
+  <div class="nav-section">
+    <div class="nav-section__title">Main</div>
+    <a class="nav-link-item active" href="index.html"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a>
+    <a class="nav-link-item" href="pages/online-users.html"><i class="bi bi-broadcast"></i><span>Online Users</span><span class="nav-badge">128</span></a>
+    <a class="nav-link-item" href="pages/active-sessions.html"><i class="bi bi-activity"></i><span>Active Sessions</span><span class="nav-badge">96</span></a>
+    <a class="nav-link-item" href="pages/routers.html"><i class="bi bi-hdd-network"></i><span>System Status</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section__title">Hotspot</div>
+    <a class="nav-link-item" href="pages/packages.html"><i class="bi bi-box-seam"></i><span>Packages</span></a>
+    <a class="nav-link-item" href="pages/users.html"><i class="bi bi-people-fill"></i><span>Users</span></a>
+    <a class="nav-link-item" href="pages/devices.html"><i class="bi bi-router-fill"></i><span>Devices</span></a>
+    <a class="nav-link-item" href="pages/vouchers.html"><i class="bi bi-ticket-perforated-fill"></i><span>Vouchers</span></a>
+    <a class="nav-link-item" href="pages/active-sessions.html"><i class="bi bi-clock-history"></i><span>Session History</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section__title">Payments</div>
+    <a class="nav-link-item" href="pages/transactions.html"><i class="bi bi-credit-card-2-front-fill"></i><span>Transactions</span></a>
+    <a class="nav-link-item" href="pages/mpesa.html"><i class="bi bi-phone-fill"></i><span>M-Pesa Integration</span></a>
+    <a class="nav-link-item" href="pages/settings.html"><i class="bi bi-sliders"></i><span>Payment Settings</span></a>
+    <a class="nav-link-item" href="pages/reports.html"><i class="bi bi-bar-chart-fill"></i><span>Reports</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section__title">Network</div>
+    <a class="nav-link-item" href="pages/routers.html"><i class="bi bi-hdd-rack-fill"></i><span>Routers</span></a>
+    <a class="nav-link-item" href="pages/devices.html"><i class="bi bi-wifi"></i><span>Access Points</span></a>
+    <a class="nav-link-item" href="pages/routers.html"><i class="bi bi-speedometer2"></i><span>Bandwidth Control</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section__title">System</div>
+    <a class="nav-link-item" href="pages/admins.html"><i class="bi bi-person-badge-fill"></i><span>Admins</span></a>
+    <a class="nav-link-item" href="pages/admins.html"><i class="bi bi-journal-text"></i><span>Logs</span></a>
+    <a class="nav-link-item" href="pages/settings.html"><i class="bi bi-gear-fill"></i><span>Settings</span></a>
+  </div>
+</nav>
